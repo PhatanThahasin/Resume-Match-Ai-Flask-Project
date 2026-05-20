@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Resume Match AI</title>
+
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: Arial, sans-serif;
+      background: #0f172a;
+      color: white;
+    }
+
+    .container {
+      width: 80%;
+      margin: auto;
+      margin-top: 40px;
+    }
+
+    h1 {
+      text-align: center;
+      margin-bottom: 30px;
+    }
+
+    .box {
+      background: #1e293b;
+      padding: 25px;
+      border-radius: 10px;
+    }
+
+    textarea {
+      width: 100%;
+      height: 180px;
+      margin-top: 10px;
+      border-radius: 5px;
+      border: none;
+      padding: 10px;
+      font-size: 15px;
+    }
+
+    button {
+      width: 100%;
+      margin-top: 20px;
+      padding: 12px;
+      background: #2563eb;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      font-size: 16px;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background: #1d4ed8;
+    }
+
+    .result {
+      margin-top: 25px;
+      background: #334155;
+      padding: 20px;
+      border-radius: 10px;
+    }
+
+    a {
+      color: #38bdf8;
+    }
+  </style>
+</head>
+<body>
+
+<div class="container">
+
+  <h1>Resume Match AI</h1>
+
+  <div class="box">
+
+    <h3>Paste Resume Text</h3>
+    <textarea id="resume"></textarea>
+
+    <h3>Paste Job Description</h3>
+    <textarea id="jd"></textarea>
+
+    <button onclick="analyzeResume()">Analyze Resume</button>
+
+    <div class="result" id="result" style="display:none;">
+      <h2 id="percentage"></h2>
+
+      <h3>Missing Skills</h3>
+      <ul id="missingSkills"></ul>
+
+      <h3>Recommended Courses</h3>
+      <ul id="courses"></ul>
+    </div>
+
+  </div>
+
+</div>
+
+<script>
+
+const skills = {
+  "python": "https://www.youtube.com/watch?v=_uQrJ0TkZlc",
+  "sql": "https://www.youtube.com/watch?v=HXV3zeQKqGY",
+  "docker": "https://www.youtube.com/watch?v=fqMOX6JJhGo",
+  "machine learning": "https://www.youtube.com/watch?v=7eh4d6sabA0",
+  "flask": "https://www.youtube.com/watch?v=Z1RJmh_OqeA",
+  "javascript": "https://www.youtube.com/watch?v=PkZNo7MFNFg",
+  "html": "https://www.youtube.com/watch?v=qz0aGYrrlhU",
+  "css": "https://www.youtube.com/watch?v=1Rs2ND1ryYc",
+  "react": "https://www.youtube.com/watch?v=bMknfKXIFA8",
+  "data structures": "https://www.youtube.com/watch?v=RBSGKlAvoiM"
+};
+
+function analyzeResume() {
+
+  const resume = document.getElementById("resume").value.toLowerCase();
+  const jd = document.getElementById("jd").value.toLowerCase();
+
+  let totalSkills = 0;
+  let matchedSkills = 0;
+  let missing = [];
+
+  for (let skill in skills) {
+
+    if (jd.includes(skill)) {
+      totalSkills++;
+
+      if (resume.includes(skill)) {
+        matchedSkills++;
+      } else {
+        missing.push(skill);
+      }
+    }
+  }
+
+  let percentage = 0;
+
+  if (totalSkills > 0) {
+    percentage = ((matchedSkills / totalSkills) * 100).toFixed(2);
+  }
+
+  document.getElementById("result").style.display = "block";
+  document.getElementById("percentage").innerHTML = `Resume Match: ${percentage}%`;
+
+  let missingHTML = "";
+  missing.forEach(skill => {
+    missingHTML += `<li>${skill}</li>`;
+  });
+
+  document.getElementById("missingSkills").innerHTML = missingHTML;
+
+  let courseHTML = "";
+  missing.forEach(skill => {
+    courseHTML += `
+      <li>
+        ${skill} -
+        <a href="${skills[skill]}" target="_blank">Learn Here</a>
+      </li>
+    `;
+  });
+
+  document.getElementById("courses").innerHTML = courseHTML;
+}
+
+</script>
+
+</body>
+</html>
